@@ -1,5 +1,6 @@
 import { Tabs } from 'expo-router';
-import React from 'react';
+import React, { useEffect } from 'react';
+import { LogBox } from 'react-native';
 
 import { HapticTab } from '@/components/haptic-tab';
 import { IconSymbol } from '@/components/ui/icon-symbol';
@@ -8,6 +9,13 @@ import { useColorScheme } from '@/hooks/use-color-scheme';
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
+
+  // Ignora warnings específicos
+  useEffect(() => {
+    LogBox.ignoreLogs([
+      'props.pointerEvents is deprecated',
+    ]);
+  }, []);
 
   return (
     <Tabs

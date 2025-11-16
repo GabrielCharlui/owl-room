@@ -1,11 +1,12 @@
 import { HelloWave } from '@/components/hello-wave';
-import QueimadasPredictor from '@/components/method/burntpredictor';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Image } from 'expo-image';
 import { Link } from 'expo-router';
 import { Platform, StyleSheet } from 'react-native';
+//import QueimadasPredictor from '../../components/method/burntpredictor';
+import QueimadasPredictor from '@/components/method/burntpredictor';
 
 export default function HomeScreen() {
   return (

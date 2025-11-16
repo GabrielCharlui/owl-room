@@ -1,5 +1,4 @@
 // components/QueimadasPredictor.tsx
-//import * as ort from "onnxruntime-web";
 import React, { useEffect, useState } from "react";
 import { ActivityIndicator, Button, Text, TextInput, View } from "react-native";
 
@@ -10,7 +9,7 @@ type ScalerInfo = {
 };
 
 export default function QueimadasPredictor() {
-  const [session, setSession] = useState<ort.InferenceSession | null>(null);
+  const [session, setSession] = useState<any>(null);
   const [scaler, setScaler] = useState<ScalerInfo | null>(null);
   const [loading, setLoading] = useState(true);
   const [result, setResult] = useState<any>(null);
@@ -21,41 +20,44 @@ export default function QueimadasPredictor() {
   ]);
 
   // 🔹 Carregar modelo e scaler quando o componente monta
-useEffect(() => {
-  async function load() {
-    try {
-      console.log("🔄 Carregando modelo e scaler...");
+  useEffect(() => {
+    async function load() {
+      try {
+        console.log("🔄 Carregando modelo e scaler...");
 
-      // ✅ Importa dinamicamente o onnxruntime-web (corrige o bug do import.meta)
-      const ort = await import("onnxruntime-web");
+        // ✅ Importa dinamicamente o onnxruntime-web (corrige o bug do import.meta)
+        const ort = await import("onnxruntime-web");
+        //const ort = await import("onnxruntime-node");
+        //const ort = require('onnxruntime-node');
 
-      const scalerResp = await fetch("/model/scaler_info.json");
-      if (!scalerResp.ok) throw new Error("Erro ao carregar scaler_info.json");
-      const scalerJson = await scalerResp.json();
-      setScaler(scalerJson);
 
-      const modelResp = await fetch("/model/modelo_random_forest.onnx");
-      if (!modelResp.ok) throw new Error("Erro ao carregar modelo_random_forest.onnx");
-      const arrayBuffer = await modelResp.arrayBuffer();
+        const scalerResp = await fetch("/model/scaler_info.json");
+        if (!scalerResp.ok) throw new Error("Erro ao carregar scaler_info.json");
+        const scalerJson = await scalerResp.json();
+        setScaler(scalerJson);
 
-      // Cria sessão ONNX com provider wasm
-      const session = await ort.InferenceSession.create(arrayBuffer, {
-        executionProviders: ["wasm"],
-      });
-      setSession(session);
+        const modelResp = await fetch("/model/modelo_random_forest.onnx");
+        if (!modelResp.ok) throw new Error("Erro ao carregar modelo_random_forest.onnx");
+        const arrayBuffer = await modelResp.arrayBuffer();
 
-      console.log("✅ Modelo ONNX carregado!");
-      console.log("Entradas do modelo:", session.inputNames);
-    } catch (err) {
-      console.error("❌ Erro ao carregar modelo/scaler:", err);
-      alert("Erro ao carregar modelo. Veja o console.");
-    } finally {
-      setLoading(false);
+        // Cria sessão ONNX com provider wasm
+        const session = await ort.InferenceSession.create(arrayBuffer, {
+          executionProviders: ["wasm"],
+        });
+        setSession(session);
+
+        console.log("✅ Modelo ONNX carregado!");
+        console.log("Entradas do modelo:", session.inputNames);
+      } catch (err) {
+        console.error("❌ Erro ao carregar modelo/scaler:", err);
+        alert("Erro ao carregar modelo. Veja o console.");
+      } finally {
+        setLoading(false);
+      }
     }
-  }
 
-  load();
-}, []);
+    load();
+  }, []);
 
   // 🔹 Escalonar dados com base no scaler salvo
   function scaleFeatures(featureNums: number[]) {
@@ -73,6 +75,7 @@ useEffect(() => {
     if (!session) return alert("Modelo ainda não carregado");
 
     try {
+      const ort = await import("onnxruntime-web"); // garante uso local
       const nums = inputs.map((s) => Number(s));
       if (nums.some((n) => Number.isNaN(n))) {
         return alert("Insira apenas números válidos");
@@ -82,7 +85,7 @@ useEffect(() => {
       const inputTensor = new ort.Tensor("float32", Float32Array.from(scaled), [1, scaled.length]);
 
       const inputName = session.inputNames?.[0] ?? "input";
-      const feeds: Record<string, ort.Tensor> = { [inputName]: inputTensor };
+      const feeds: Record<string, any> = { [inputName]: inputTensor };
 
       console.log("🚀 Executando predição...");
       const output = await session.run(feeds);
@@ -109,7 +112,7 @@ useEffect(() => {
 
   if (loading) {
     return (
-      <View style={{ padding: 20 }}>
+      <View style={{ padding: 20, pointerEvents: "auto" }}>
         <ActivityIndicator />
         <Text>Carregando modelo...</Text>
       </View>
@@ -118,7 +121,7 @@ useEffect(() => {
 
   // 🔹 Interface
   return (
-    <View style={{ padding: 16 }}>
+    <View style={{ padding: 16, pointerEvents: "auto" }}>
       <Text style={{ fontWeight: "bold", marginBottom: 8 }}>🔥 Previsão de Queimadas</Text>
 
       {[
@@ -130,7 +133,7 @@ useEffect(() => {
         "Vento (m/s)",
         "Radiação (Kj/m²)",
       ].map((label, idx) => (
-        <View key={idx} style={{ marginBottom: 8 }}>
+        <View key={idx} style={{ marginBottom: 8, pointerEvents: "auto" }}>
           <Text>{label}</Text>
           <TextInput
             value={inputs[idx]}

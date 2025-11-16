@@ -1,7 +1,8 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { ExternalLink } from '@/components/external-link';
+
+import CityPredictor from '@/components/method/_old_burntpredictor';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
@@ -30,69 +31,78 @@ export default function TabTwoScreen() {
           Explore
         </ThemedText>
       </ThemedView>
-      <ThemedText>This app includes example code to help you get started.</ThemedText>
-      <Collapsible title="File-based routing">
+      <ThemedText>Nesta página é possível validar o modelo de Machine Learning.</ThemedText>
+      <CityPredictor/>
+      <Collapsible title="Seleção de Cidades">
         <ThemedText>
-          This app has two screens:{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/explore.tsx</ThemedText>
+          Esse projeto aborta a analise historia de dados das cidade de {' '}
+          <ThemedText type="defaultSemiBold">Ariranha</ThemedText> ,{' '}
+          <ThemedText type="defaultSemiBold">Barretos</ThemedText> ,{' '}
+          <ThemedText type="defaultSemiBold">Bebedouro</ThemedText> ,{' '}
+          <ThemedText type="defaultSemiBold">Catanduva</ThemedText>,{' '}
+          <ThemedText type="defaultSemiBold">Jales</ThemedText> ,{' '}
+          <ThemedText type="defaultSemiBold">José Bonifácio</ThemedText> ,{' '}
+          <ThemedText type="defaultSemiBold">Lins</ThemedText> ,{' '}
+          <ThemedText type="defaultSemiBold">Mirassol</ThemedText> ,{' '}
+          <ThemedText type="defaultSemiBold">Monte Aprazível</ThemedText> ,{' '}
+          <ThemedText type="defaultSemiBold">Nova Granada</ThemedText> ,{' '}
+          <ThemedText type="defaultSemiBold">Presidente Prudente</ThemedText> ,{' '}
+          <ThemedText type="defaultSemiBold">Votuporanga</ThemedText> .{' '}
         </ThemedText>
         <ThemedText>
-          The layout file in <ThemedText type="defaultSemiBold">app/(tabs)/_layout.tsx</ThemedText>{' '}
-          sets up the tab navigator.
+          São incluido dados de integrados dados de sensores ambientais, históricos de queimadas e informações climáticas do Instituto Nacional de Pesquisas Espaciais (INPE), 
+          defesa civil do Estado de São Paulo, Centro Gestor e Operacional do Sistema de Proteção da Amazônia (CENSIPAM), Instituto Nacional de Meteorologia (INMET), 
+          Centro Integrado de Informações Agrometereológicas (CIIAGRO) e Companhia Ambiental do Estado de São Paulo (CETESB)
         </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/router/introduction">
-          <ThemedText type="link">Learn more</ThemedText>
+        <ExternalLink href="https://terrabrasilis.dpi.inpe.br/queimadas/situacao-atual/situacao_atual/">
+          <ThemedText type="link">Dados Brasileiros da Situação Atual - Programa Queimadas (INPE)</ThemedText>
         </ExternalLink>
       </Collapsible>
-      <Collapsible title="Android, iOS, and web support">
+
+      <Collapsible title="Chuva (mm)">
         <ThemedText>
-          You can open this project on Android, iOS, and the web. To open the web version, press{' '}
+          Quantidade de precipitação acumulada. Menor chuva aumenta o risco de vegetação seca e queimadas.{' '}
+        </ThemedText>
+      </Collapsible>
+
+            <Collapsible title="Pressão (mB)">
+        <ThemedText>
+          Pressão atmosférica local. Quedas de pressão podem indicar mudanças que favorecem ventos e tempo seco.{' '}
+        </ThemedText>
+      </Collapsible>
+
+      <Collapsible title="Temperatura (°C)">
+        <ThemedText>
+          Temperaturas altas deixam o solo e a vegetação mais secos, aumentando o risco de incêndios.{' '}
+        </ThemedText>
+      </Collapsible>
+
+      <Collapsible title="Ponto de Orvalho (°C)">
+        <ThemedText>
+          Mede quanto de umidade existe no ar. Valores baixos indicam ar seco e maior chance de combustão.{' '}
+        </ThemedText>
+      </Collapsible>
+
+      
+      <Collapsible title="Umidade (%)">
+        <ThemedText>
+          Nível de umidade relativa do ar. Quanto mais baixa, mais facilmente a vegetação pega fogo.{' '}
+        </ThemedText>
+      </Collapsible>
+
+            
+      <Collapsible title="Vento (m/s)">
+        <ThemedText>
+          Velocidade do vento. Ventos fortes espalham rapidamente focos de incêndio e aumentam o risco.{' '}
+        </ThemedText>
+      </Collapsible>
+
+                  
+      <Collapsible title="Radiação (Kj/m²)">
+        <ThemedText>
+          Quantidade de energia solar recebida. Maior radiação intensifica o calor e resseca a vegetação.{' '}
           <ThemedText type="defaultSemiBold">w</ThemedText> in the terminal running this project.
         </ThemedText>
-      </Collapsible>
-      <Collapsible title="Images">
-        <ThemedText>
-          For static images, you can use the <ThemedText type="defaultSemiBold">@2x</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">@3x</ThemedText> suffixes to provide files for
-          different screen densities
-        </ThemedText>
-        <Image
-          source={require('@/assets/images/react-logo.png')}
-          style={{ width: 100, height: 100, alignSelf: 'center' }}
-        />
-        <ExternalLink href="https://reactnative.dev/docs/images">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Light and dark mode components">
-        <ThemedText>
-          This template has light and dark mode support. The{' '}
-          <ThemedText type="defaultSemiBold">useColorScheme()</ThemedText> hook lets you inspect
-          what the user&apos;s current color scheme is, and so you can adjust UI colors accordingly.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/develop/user-interface/color-themes/">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Animations">
-        <ThemedText>
-          This template includes an example of an animated component. The{' '}
-          <ThemedText type="defaultSemiBold">components/HelloWave.tsx</ThemedText> component uses
-          the powerful{' '}
-          <ThemedText type="defaultSemiBold" style={{ fontFamily: Fonts.mono }}>
-            react-native-reanimated
-          </ThemedText>{' '}
-          library to create a waving hand animation.
-        </ThemedText>
-        {Platform.select({
-          ios: (
-            <ThemedText>
-              The <ThemedText type="defaultSemiBold">components/ParallaxScrollView.tsx</ThemedText>{' '}
-              component provides a parallax effect for the header image.
-            </ThemedText>
-          ),
-        })}
       </Collapsible>
     </ParallaxScrollView>
   );

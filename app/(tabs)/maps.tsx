@@ -7,9 +7,9 @@ import 'leaflet/dist/leaflet.css';
 
 // Dados de exemplo das áreas com tendência de queimadas
 const fireZones = [
-  { id: 1, lat: -15.7942, lng: -47.8822, name: 'Área 1 - Brasília' },
-  { id: 2, lat: -10.9472, lng: -37.0731, name: 'Área 2 - Sergipe' },
-  { id: 3, lat: -3.1190, lng: -60.0217, name: 'Área 3 - Manaus' },
+  { id: 1, lat: -21.497, lng: -48.649, name: 'Área 1 - Nível 2' },
+  { id: 2, lat: -20.892, lng: -50.082, name: 'Área 2 - Nível 1' },
+  { id: 3, lat: -20.787, lng: -49.949, name: 'Área 3 - Nível 1' },
 ];
 
 export default function MapsScreen() {
